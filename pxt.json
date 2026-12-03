@@ -1,6 +1,6 @@
 {
     "name": "cbit_IR",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Extension for ZYRobot m:bit IR receiver module",
     "license": "MIT",
     "dependencies": {
