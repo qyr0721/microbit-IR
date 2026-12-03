@@ -3,7 +3,7 @@
 #include <vector>
 #include "ReceiverIR.h"
 using namespace pxt;
-typedef vector<Action> vA;
+ typedef vector<Action> vA;   // 行首故意留一个空格：pxt 会把行首 typedef 复制进 pointers.cpp 导致 'vector' does not name a type
 
 enum class Pins{
   P0=  3,
