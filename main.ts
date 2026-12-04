@@ -77,6 +77,7 @@ namespace cbit_IR {
      */
     //% blockId=ir_received_left_event
     //% block="on %btn button pressed"
+    //% handlerStatement
     export function onPressEvent(btn: RemoteButton, handler: () => void): void {
         handlerKeys.push(btn)
         handlerBodies.push(handler)
@@ -96,6 +97,7 @@ namespace cbit_IR {
      */
     //% blockId=ir_on_any
     //% block="on any ir code"
+    //% handlerStatement
     export function onAnyCode(handler: () => void): void {
         anyBodies.push(handler)
     }
