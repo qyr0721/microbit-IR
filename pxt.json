@@ -1,6 +1,6 @@
 {
     "name": "cbit_IR",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "description": "红外遥控（NEC）接收扩展 — 纯 TypeScript 实现，micro:bit V1 / V2 通用",
     "license": "MIT",
     "dependencies": {
@@ -9,9 +9,6 @@
     "files": [
         "main.ts",
         "README.md"
-    ],
-    "supportedTargets": [
-        "microbit"
     ],
     "public": true
 }
