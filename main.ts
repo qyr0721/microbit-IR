@@ -83,12 +83,14 @@ namespace cbit_IR {
 
     /**
      * 当遥控器上某个按键被按下时，运行里面的程序。
+     * 注意：这里不要加 //% handlerStatement=1。
+     * 加了之后 pxt 会把这个积木降级成普通语句块（会被塞进「当开机时」里面）；
+     * 不加时 pxt 会自动识别最后一个参数是函数，生成和「当开机时」同级的独立顶块。
      * @param btn 要监听的按键
      * @param body 按下后要运行的程序
      */
     //% blockId=ir_received_left_event
     //% block="当按下 %btn 键"
-    //% handlerStatement=1
     //% weight=90
     export function onPressEvent(btn: RemoteButton, body: () => void): void {
         handlers[btn] = body
