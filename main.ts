@@ -1,5 +1,5 @@
 /**
- * cbit_IR —— 红外遥控（NEC）接收扩展  v3.0.0
+ * cbit_IR —— 红外遥控（NEC）接收扩展  v3.1.0
  *
  * 为什么重写：
  *   原来的 C++ 版本用 mbed-os 的 InterruptIn / Timer / Ticker 取脉宽，
