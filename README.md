@@ -1,4 +1,4 @@
-# cbit_IR — 红外遥控（NEC）接收扩展 v3.0.0
+# cbit_IR — 红外遥控（NEC）接收扩展 v3.1.0
 
 适用于 **micro:bit V1 / V2** 的 MakeCode 红外遥控接收扩展，用于 MP3 21 键遥控器（NEC 协议）。
 
@@ -41,13 +41,13 @@ cbit_IR.onPressEvent(cbit_IR.RemoteButton.NUM1, function () {
 在 MakeCode 里「扩展 → 搜索或输入项目网址」填：
 
 ```
-https://github.com/qyr0721/cBit_IR
+https://github.com/qyr0721/microbit-IR
 ```
 
 或锁定版本：
 
 ```
-github:qyr0721/cBit_IR#<commit-sha>
+github:qyr0721/microbit-IR#<commit-sha>
 ```
 
 ## 实测码值（MP3 21 键遥控器）
@@ -72,6 +72,7 @@ github:qyr0721/cBit_IR#<commit-sha>
 
 ## 变更
 
+- **3.1.0** 事件积木「当按下 X 键」修正为独立顶块（去掉 `handlerStatement` 注解，不再被塞进「当开机时」）
 - **3.0.0** 重写为纯 TypeScript，修复 micro:bit V2 上解不出码的问题；加入按键中文标签
 - 2.0.0 纯 TypeScript 尝试（积木可编译，但解码时序不成立）
 - 1.0.x 官方 C++ 版本（mbed 中断，V2 不可用）
