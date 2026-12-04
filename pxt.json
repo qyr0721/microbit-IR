@@ -1,13 +1,20 @@
 {
     "name": "cbit_IR",
-    "version": "2.0.0",
-    "description": "NEC infrared remote receiver for micro:bit (pure TypeScript, no C++)",
+    "version": "1.0.2",
+    "description": "Extension for ZYRobot m:bit IR receiver module",
     "license": "MIT",
     "dependencies": {
         "core": "*"
     },
     "files": [
-        "main.ts"
+        "shims.d.ts",
+        "enums.d.ts",
+        "ir.cpp",
+        "ReceiverIR.cpp",
+        "ReceiverIR.h",
+        "RemoteIR.h",
+        "TransmitterIR.cpp",
+        "TransmitterIR.h"
     ],
     "public": true
 }
