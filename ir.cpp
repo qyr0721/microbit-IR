@@ -63,6 +63,8 @@ namespace Mbit_IR {
   uint32_t now;
   ReceiverIR *rx;
   RemoteIR::Format fmt = RemoteIR::UNKNOWN;
+  uint8_t lastRaw = 0;
+  Action anyAction = NULL;
 
   /**
   * button pushed.
@@ -74,12 +76,36 @@ namespace Mbit_IR {
     actions[btn].push_back(body);
   }
 
+  /**
+  * Returns the raw command byte decoded from the last IR frame.
+  */
+  //% blockId=ir_raw_code
+  //% block="ir raw code"
+  int rawCode() {
+    return (int)lastRaw;
+  }
+
+  /**
+  * Runs when any IR code is received (no code-table filtering).
+  */
+  //% blockId=ir_on_any
+  //% block="on any ir code"
+  void onAnyCode(Action body) {
+    anyAction = body;
+  }
+
   void cA(vector<Action> runner){for(int i=0;i<runner.size();i++){runAction0(runner[i]);} }
 
   void onReceivable(){
     int x = rx->getData(&fmt, buf, 32 * 8);
-    if(actions.find((RemoteButton)buf[2]) == actions.end()) return;
+    if (x <= 0) return;
+    lastRaw = buf[2];
     now = tsb.read_ms();
+    if (anyAction != NULL && now - lastact[(RemoteButton)0xff] >= 80) {
+      lastact[(RemoteButton)0xff] = now;
+      runAction0(anyAction);
+    }
+    if(actions.find((RemoteButton)buf[2]) == actions.end()) return;
     if(now - lastact[(RemoteButton)buf[2]] < 100) return;
     lastact[(RemoteButton)buf[2]] = now;
     cA(actions[(RemoteButton)buf[2]]); 
